@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HF Studio - AI Workspace</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Prism.js CSS (tomorrow theme) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-area">
+            <div class="logo-icon"></div>
+            <span>HF Studio</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button id="nav-hf" class="nav-item active">
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="currentColor"/></svg>
+                GPT-OSS 120B
+            </button>
+            <button id="nav-img" class="nav-item">
+                <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/></svg>
+                Image Generation
+            </button>
+        </nav>
+
+        <div class="settings-drawer">
+            <label>HF Settings</label>
+            <label for="hf-api-key" style="display:none;">HF API Token</label>
+            <input type="password" id="hf-api-key" placeholder="Enter HF API Token">
+            <button id="save-hf-key" class="btn">Save HF Key</button>
+        </div>
+
+        <div class="sidebar-footer">
+            &copy; 2026 Antigravity AI
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="chat-main">
+        <!-- View 1: Chat -->
+        <div id="hf-view" class="view-container active">
+            <header class="chat-header">
+                <div class="header-status">
+                    <span class="hf-dot"></span>
+                    openai/gpt-oss-120b · Hugging Face
+                </div>
+                <button id="clear-hf-chat" class="clear-btn" title="Clear Chat">
+                    <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor"/></svg>
+                </button>
+            </header>
+            
+            <div id="hf-messages" class="chat-messages">
+                <div class="message assistant">
+                    <div class="message-content">👋 Hello! I'm GPT-OSS 120B running on Hugging Face. Enter your HF API token in the sidebar and start chatting!</div>
+                </div>
+            </div>
+
+            <footer class="chat-footer">
+                <div class="input-container">
+                    <textarea id="hf-user-input" placeholder="Type your message..."></textarea>
+                    <button id="hf-send-btn" class="send-btn hf-send">
+                        <svg width="20" height="20" viewBox="0 0 24 24" style="transform: rotate(-90deg) scale(0.9);"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/></svg>
+                    </button>
+                </div>
+            </footer>
+        </div>
+
+        <!-- View 2: Image Generation -->
+        <div id="img-view" class="view-container hidden">
+            <header class="chat-header">
+                <div class="header-status">
+                    <span class="img-dot"></span>
+                    black-forest-labs/FLUX.1-schnell · Image Generation
+                </div>
+            </header>
+
+            <div class="img-workspace">
+                <div class="img-prompt-panel">
+                    <h2>✨ Image Generation</h2>
+                    <p>Powered by FLUX.1-schnell</p>
+
+                    <div class="img-form">
+                        <textarea id="img-prompt" class="img-prompt-input" placeholder="Describe the image you want to generate..."></textarea>
+                        
+                        <div class="img-options">
+                            <div>
+                                <label for="img-steps">Steps</label>
+                                <select id="img-steps">
+                                    <option value="1">1 (Fastest)</option>
+                                    <option value="2">2</option>
+                                    <option value="4">4 (Quality)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="img-seed">Seed</label>
+                                <input type="number" id="img-seed" placeholder="Random">
+                            </div>
+                        </div>
+
+                        <button id="img-generate-btn" class="btn img-generate-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                            Generate Image
+                        </button>
+                    </div>
+                </div>
+
+                <div class="img-output-panel">
+                    <div id="img-output" class="img-output-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" opacity="0.5"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/></svg>
+                        <p>Your generated image will appear here</p>
+                    </div>
+                    <div id="img-actions" class="img-actions hidden">
+                        <a id="img-download" download="flux-image.png" class="btn btn-secondary">⬇ Download</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts inserted properly at the bottom in order exactly as required -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
